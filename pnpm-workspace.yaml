@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# fabric pulls in node-canvas for server use; the editor only runs in the browser.
+allowBuilds:
+  canvas: false
+
+minimumReleaseAgeExclude:
+  - "@hookform/resolvers@7.0.13"

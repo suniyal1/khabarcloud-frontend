@@ -1,0 +1,90 @@
+/* KhabarCloud design tokens (Tailwind CSS 4). Apps import "tailwindcss" first, then this file. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif", "Noto Serif Devanagari", Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --color-brand: #e11d48;
+  --color-brand-600: #be123c;
+  --color-brand-50: #fff1f2;
+  --color-navy: #1e293b;
+  --color-navy-900: #0f172a;
+  --color-amber: #f59e0b;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+
+  --color-bg: var(--kc-bg);
+  --color-surface: var(--kc-surface);
+  --color-surface-2: var(--kc-surface-2);
+  --color-fg: var(--kc-fg);
+  --color-muted: var(--kc-muted);
+  --color-line: var(--kc-line);
+  --color-ring: #e11d48;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-pop: 0 10px 30px -10px rgb(15 23 42 / 0.25);
+}
+
+:root {
+  --kc-bg: #f8fafc;
+  --kc-surface: #ffffff;
+  --kc-surface-2: #f1f5f9;
+  --kc-fg: #0f172a;
+  --kc-muted: #5f6f86; /* palette #64748B is 4.34:1 on surface-2; nudged darker for WCAG AA */
+  --kc-line: #e2e8f0;
+  --kc-brand-ink: #be123c;
+  --kc-success-ink: #15803d;
+  --kc-danger-ink: #b91c1c;
+  color-scheme: light;
+}
+
+.dark {
+  --kc-bg: #0b1120;
+  --kc-surface: #111827;
+  --kc-surface-2: #1e293b;
+  --kc-fg: #f1f5f9;
+  --kc-muted: #94a3b8;
+  --kc-line: #273449;
+  --kc-brand-ink: #fb7185;
+  --kc-success-ink: #4ade80;
+  --kc-danger-ink: #f87171;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--kc-bg); color: var(--kc-fg); font-family: var(--font-sans); line-height: 1.6; }
+  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: #fecdd3; color: #0f172a; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+/* Rich article typography used by the site and editor previews. */
+.kc-prose { font-size: 1.0625rem; line-height: 1.85; }
+.kc-prose p { margin: 0 0 1.1em; }
+.kc-prose h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; line-height: 1.35; margin: 1.6em 0 0.6em; }
+.kc-prose h3 { font-size: 1.15rem; font-weight: 700; margin: 1.4em 0 0.5em; }
+.kc-prose blockquote { border-left: 4px solid var(--color-brand); padding: 0.25em 0 0.25em 1em; margin: 1.4em 0; font-family: var(--font-serif); font-size: 1.2rem; color: var(--kc-fg); }
+.kc-prose ul { list-style: disc; padding-left: 1.4em; margin: 0 0 1.1em; }
+.kc-prose ol { list-style: decimal; padding-left: 1.4em; margin: 0 0 1.1em; }
+.kc-prose a { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; }
+.kc-prose img { border-radius: 8px; margin: 1em 0; }
+
+.kc-scrollbar-none { scrollbar-width: none; }
+.kc-scrollbar-none::-webkit-scrollbar { display: none; }
+
+@keyframes kc-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.kc-ticker { animation: kc-ticker 40s linear infinite; }
+.kc-ticker:hover { animation-play-state: paused; }
+@keyframes kc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.kc-live-dot { animation: kc-pulse 1.6s ease-in-out infinite; }
+
+/* Brand red (#E11D48) is 4.48:1 on the page background — just under WCAG AA for body text — so text uses a deeper ink. Fills keep the brand red. */
+.text-brand { color: var(--kc-brand-ink); }
+.text-success { color: var(--kc-success-ink); }
+.text-danger { color: var(--kc-danger-ink); } /* unlayered on purpose: must beat the generated utility */

@@ -1,0 +1,140 @@
+/* ───────────── KhabarCloud marketing + auth motion kit (CSS half; JS half in motion.tsx) ─────────────
+   Rules: animate transform / opacity / stroke-dashoffset only; everything is visible without JS;
+   prefers-reduced-motion turns every effect off (see the block at the end). */
+
+.kc-ease { transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Reveal-on-scroll. motion.tsx sets data-reveal="hidden" only on below-the-fold elements after mount, then "in". */
+[data-reveal="hidden"] { opacity: 0; transform: var(--kc-from, translateY(24px)); }
+[data-reveal="in"] {
+  opacity: 1; transform: none;
+  transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--kc-delay, 0ms), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--kc-delay, 0ms);
+}
+.kc-r-up { --kc-from: translateY(28px); }
+.kc-r-down { --kc-from: translateY(-20px); }
+.kc-r-left { --kc-from: translateX(-36px); }
+.kc-r-right { --kc-from: translateX(36px); }
+.kc-r-scale { --kc-from: scale(0.92); }
+.kc-r-tilt { --kc-from: perspective(900px) rotateX(14deg) translateY(36px); transform-origin: 50% 100%; }
+.kc-r-fade { --kc-from: none; }
+
+/* Children that react to their Reveal parent: SVG lines draw, bars grow, cards fan out. */
+.kc-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+[data-reveal="hidden"] .kc-draw { stroke-dashoffset: 1; }
+[data-reveal="in"] .kc-draw { transition: stroke-dashoffset 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.25s; }
+.kc-bar { transform-box: fill-box; transform-origin: 50% 100%; }
+[data-reveal="hidden"] .kc-bar { transform: scaleY(0); }
+[data-reveal="in"] .kc-bar { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms + 150ms); }
+.kc-fan { transform: var(--kc-fan); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 90ms); }
+[data-reveal="hidden"] .kc-fan { transform: none; }
+.kc-pop { transform: none; }
+[data-reveal="hidden"] .kc-pop { transform: scale(0.6); opacity: 0; }
+[data-reveal="in"] .kc-pop { transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i, 0) * 80ms + 200ms), opacity 0.3s ease-out calc(var(--i, 0) * 80ms + 200ms); }
+
+/* Hero entrance (pure CSS so it also plays before hydration). */
+/* Opacity settles in the first ~40% so text is at full contrast quickly (axe runs right after load). */
+@keyframes kc-rise { from { opacity: 0; transform: translateY(18px); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes kc-enter { from { transform: translateY(14px) scale(0.82); } to { transform: none; } }
+.kc-enter { animation: kc-enter 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both; animation-delay: var(--d, 0ms); }
+.kc-rise { animation: kc-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes kc-zoom-in { from { opacity: 0; transform: perspective(1200px) rotateX(10deg) scale(0.94) translateY(30px); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
+.kc-zoom-in { animation: kc-zoom-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 120ms); }
+
+/* Gradient mesh blobs + grid backdrop. */
+@keyframes kc-drift-a { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6%, 8%) scale(1.12); } }
+@keyframes kc-drift-b { 0%, 100% { transform: translate(0, 0) scale(1.05); } 50% { transform: translate(-8%, -4%) scale(0.92); } }
+.kc-blob { position: absolute; border-radius: 9999px; pointer-events: none; will-change: transform; }
+.kc-blob-a { animation: kc-drift-a 18s ease-in-out infinite; }
+.kc-blob-b { animation: kc-drift-b 22s ease-in-out infinite; }
+.kc-grid-bg {
+  background-image: linear-gradient(to right, var(--kc-line) 1px, transparent 1px), linear-gradient(to bottom, var(--kc-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+.kc-dots-bg {
+  background-image: radial-gradient(var(--kc-line) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Floating chips (bob) and the e-paper page that gently tilts in 3D. */
+@keyframes kc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.kc-bob { animation: kc-bob 5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes kc-sway { 0%, 100% { transform: perspective(1000px) rotateY(-16deg) rotateX(6deg) rotateZ(3deg); } 50% { transform: perspective(1000px) rotateY(-6deg) rotateX(2deg) rotateZ(1deg) translateY(-8px); } }
+.kc-sway { animation: kc-sway 7s ease-in-out infinite; transform-origin: 50% 60%; }
+
+/* Page turning loop for the e-paper showcase. */
+@keyframes kc-turn { 0%, 15% { transform: perspective(1400px) rotateY(0deg); } 45%, 60% { transform: perspective(1400px) rotateY(-178deg); } 90%, 100% { transform: perspective(1400px) rotateY(0deg); } }
+.kc-turn { animation: kc-turn 7s cubic-bezier(0.6, 0, 0.3, 1) infinite; transform-origin: 0% 50%; transform-style: preserve-3d; }
+.kc-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.kc-face-back { transform: rotateY(180deg); }
+
+/* Marquee (logos) — pause on hover/focus. */
+@keyframes kc-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.kc-marquee-track { display: flex; width: max-content; animation: kc-marquee var(--kc-speed, 38s) linear infinite; }
+.kc-marquee:hover .kc-marquee-track, .kc-marquee:focus-within .kc-marquee-track { animation-play-state: paused; }
+.kc-marquee-mask { mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+
+/* Spinning conic border for the "Most popular" plan. */
+@keyframes kc-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.kc-spin-border { position: absolute; left: 50%; top: 50%; width: 200%; aspect-ratio: 1; transform: translate(-50%, -50%); animation: kc-spin 6s linear infinite;
+  background: conic-gradient(from 0deg, #e11d48, #f59e0b, #be123c, #1e293b, #e11d48); }
+
+/* Number roll (pricing toggle). */
+@keyframes kc-roll { from { opacity: 0; transform: translateY(55%); } to { opacity: 1; transform: none; } }
+.kc-roll { display: inline-block; animation: kc-roll 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* CTA shimmer sweep. */
+@keyframes kc-sheen { 0%, 70% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
+.kc-sheen { position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent); animation: kc-sheen 4.5s ease-in-out infinite; pointer-events: none; }
+
+/* Mobile sheet: slide in + staggered items. */
+@keyframes kc-sheet-in { from { transform: translateX(100%); } to { transform: none; } }
+.kc-sheet-in[data-state="open"] { animation: kc-sheet-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes kc-slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.kc-stagger { animation: kc-slide-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 45ms + 120ms); }
+
+/* Success check (contact form). */
+@keyframes kc-check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes kc-pop-in { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+.kc-check-circle { animation: kc-pop-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.kc-check-path { stroke-dasharray: 1; animation: kc-check 0.5s ease-out 0.35s both; }
+
+/* Map pings + caret + live dot. */
+@keyframes kc-ping { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
+.kc-ping { transform-box: fill-box; transform-origin: center; animation: kc-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; animation-delay: var(--d, 0s); }
+@keyframes kc-blink { 50% { opacity: 0; } }
+.kc-caret { animation: kc-blink 1s steps(1) infinite; }
+
+/* Pointer tilt card: motion.tsx writes --rx/--ry/--mx/--my. */
+.kc-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; }
+.kc-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s ease-out;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(225 29 72 / 0.12), transparent 45%); }
+.kc-tilt:hover .kc-glow { opacity: 1; }
+
+/* Nav underline. */
+.kc-underline { position: relative; }
+.kc-underline::after { content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.45rem; height: 2px; border-radius: 2px; background: var(--color-brand);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.kc-underline:hover::after, .kc-underline[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Accordion height animation (grid rows). */
+.kc-acc { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.35s; }
+.kc-acc[data-open="true"] { grid-template-rows: 1fr; visibility: visible; }
+.kc-acc > * { overflow: hidden; }
+
+/* Hand-drawn underline under the hero's rotating word. */
+@keyframes kc-scribble { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.kc-scribble { stroke-dasharray: 1; animation: kc-scribble 0.9s cubic-bezier(0.6, 0, 0.3, 1) 0.6s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="hidden"] { opacity: 1; transform: none; }
+  [data-reveal="hidden"] .kc-draw { stroke-dashoffset: 0; }
+  [data-reveal="hidden"] .kc-bar, [data-reveal="hidden"] .kc-pop { transform: none; opacity: 1; }
+  .kc-rise, .kc-enter, .kc-zoom-in, .kc-blob-a, .kc-blob-b, .kc-bob, .kc-sway, .kc-turn, .kc-marquee-track, .kc-spin-border, .kc-roll, .kc-sheen,
+  .kc-sheet-in[data-state="open"], .kc-stagger, .kc-check-circle, .kc-check-path, .kc-ping, .kc-caret, .kc-scribble { animation: none !important; }
+  .kc-sheen, .kc-ping { display: none; }
+  .kc-marquee-track { flex-wrap: wrap; justify-content: center; width: auto; }
+  .kc-marquee-track > div { flex-wrap: wrap; justify-content: center; flex-shrink: 1; row-gap: 0.75rem; }
+  .kc-marquee-mask { mask-image: none; }
+  .kc-tilt { transform: none !important; }
+}

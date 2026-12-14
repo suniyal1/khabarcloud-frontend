@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@khabarcloud/ui/styles.css";
+@source "../../../packages/ui/src";
+@source "../../../packages/theme-blocks/src";
+
+:root { --kc-primary: #e11d48; --kc-radius: 6px; }
+
+@theme inline {
+  --font-sans: var(--font-noto-sans), "Nirmala UI", system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), "Nirmala UI", Georgia, serif;
+}
+
+/* Page entrance: app/(app)/template.tsx and app/(marketing)/template.tsx remount on every navigation, so each new page
+   rises in. Opacity is full by 40% (axe checks contrast right after load); the global reduced-motion rule turns it off. */
+@keyframes kc-page-in { from { opacity: 0; transform: translateY(10px); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+.kc-page-in { animation: kc-page-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>मंडी भाव</title>
+  <style>
+    :root { --brand: #E11D48; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.5 system-ui, "Noto Sans Devanagari", sans-serif; color: #0f172a; background: #fff; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--brand); color: #fff; }
+    header h1 { font-size: 15px; margin: 0; }
+    header small { opacity: .85; }
+    .ticker { overflow: hidden; border-bottom: 1px solid #e2e8f0; }
+    .track { display: flex; gap: 28px; padding: 10px 12px; white-space: nowrap; animation: scroll 30s linear infinite; }
+    .track:hover { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .track { animation: none; flex-wrap: wrap; white-space: normal; } }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .up { color: #16a34a; } .down { color: #dc2626; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 6px 12px; border-bottom: 1px solid #e2e8f0; }
+    th { font-size: 12px; color: #64748b; }
+    .note { margin: 8px 12px; font-size: 12px; color: #92400e; background: #fffbeb; padding: 6px 8px; border-radius: 6px; }
+    footer { padding: 6px 12px; font-size: 11px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <header><h1>मंडी भाव · इंदौर</h1><small id="date"></small></header>
+  <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+  <table aria-label="आज के मंडी भाव (₹ प्रति क्विंटल)">
+    <thead><tr><th scope="col">जिंस</th><th scope="col">न्यूनतम</th><th scope="col">अधिकतम</th><th scope="col">बदलाव</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="note" id="related" role="status" hidden></p>
+  <footer>स्रोत: APMC लक्ष्मीबाई नगर मंडी (डेमो डेटा) · AgriData Labs</footer>
+  <script src="app.js"></script>
+</body>
+</html>

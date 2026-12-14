@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@khabarcloud/ui/styles.css";
+@source "../../../packages/ui/src";
+@source "../../../packages/theme-blocks/src";
+
+:root { --kc-primary: #e11d48; --kc-radius: 6px; }
+
+@theme inline {
+  --font-sans: var(--font-noto-sans), "Nirmala UI", system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), "Nirmala UI", Georgia, serif;
+}

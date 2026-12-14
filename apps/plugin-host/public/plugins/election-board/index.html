@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>चुनाव परिणाम</title>
+  <style>
+    :root { --brand: #E11D48; --text: #0f172a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.5 system-ui, "Noto Sans Devanagari", sans-serif; color: var(--text); background: #fff; }
+    header { padding: 10px 12px; border-bottom: 3px solid var(--brand); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 16px; }
+    .live { color: #fff; background: var(--brand); border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 12px; }
+    @media (min-width: 560px) { .grid { grid-template-columns: 1.2fr 1fr; } }
+    .party { margin-bottom: 8px; }
+    .row { display: flex; justify-content: space-between; font-size: 13px; }
+    .bar { height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; }
+    h2 { font-size: 13px; margin: 0 0 6px; color: #64748b; }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    .muted { color: #64748b; font-size: 12px; }
+    button { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font: inherit; }
+    button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header><h1 id="title">विधानसभा चुनाव परिणाम</h1><span class="live">लाइव</span></header>
+  <div class="grid">
+    <section aria-labelledby="h-tally">
+      <h2 id="h-tally">रुझान / परिणाम (230 सीटें, बहुमत 116)</h2>
+      <div id="tally"></div>
+      <p class="muted" id="counted"></p>
+      <button type="button" id="refresh">अपडेट करें</button>
+    </section>
+    <section aria-labelledby="h-news">
+      <h2 id="h-news">ताज़ा ख़बरें</h2>
+      <ul id="news"><li class="muted">लोड हो रहा है…</li></ul>
+      <p class="muted" id="epaper"></p>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
